@@ -24,6 +24,30 @@
           "value": "忠实形式化有限树精确宿主阶数的原文独立数双边界，并将足以否定该全称命题的反例归功于原论文。"
         }
       },
+      "review": {
+        "boundary_cases": "The one- and two-vertex trees are included. Their host orders are unbounded, so the finite upper estimate fails. Positive tree order and independence number ensure the two subtractions agree with ordinary integer subtraction. Orders three and four also supply counterexamples.",
+        "correspondence": {
+          "conclusion": "The lower threshold is one less than the independence number multiplied by one less than the tree order. The upper threshold uses the tree order in the second factor. Both comparisons are non-strict and joined by conjunction.",
+          "correspondence": "Finite ordinal types label the pattern and hosts. Vertex embeddings enumerate independent sets or induce graphs on vertex subsets. The lower estimate requires an exact host at or above the threshold. The upper estimate bounds the order of every exact host.",
+          "definitions": "Trees are finite, nonempty, connected and acyclic. The independence number is the size of a largest independent set. Exact hosts have at least the pattern order and are tested by all induced subgraphs of precisely that order using isomorphism or ordinary containment in neither direction.",
+          "hypotheses": "The pattern ranges over every finite nonempty simple tree. The independence parameter must have an independent-set witness and bound every independent-set size in the same tree. The printed scope includes the one- and two-vertex trees.",
+          "reviewer": "site-review-vykyNERCf9MhiISVkxRDatIALUhIv77KTcyAv3FLXLw",
+          "scope": "The target covers the two-sided alternative of the first item. The same item asks for general exact values. The second item proposes a different Ramsey upper bound and has an independent entry.",
+          "source_statement": "Section Seven, first numbered item, printed page twenty-four of the second arXiv version asks for the exact value for every tree or at least the displayed two-sided estimate. The frozen statement is the full estimate."
+        },
+        "dependencies": "The target uses Mathlib for finite embeddings, simple graphs, adjacency, trees, induced pullback, isomorphism and ordinary containment. The target assumes no bound or theorem about exact hosts.",
+        "domains": "Natural numbers represent graph orders and independent-set sizes. Simple graphs on finite ordinal types cover all finite simple graphs up to relabeling.",
+        "evidence": {
+          "audit_sha256": "4d9a4c77f26f04f21d35ff41cf2c4e97827137179349fa7b23507505a1febfc4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8ac830b3e5f44e189a748819d77250f653194e28f39cf80d850a9450982d9d69"
+        },
+        "nonvacuity": "The explicit host-order requirement prevents vacuous exactness for undersized hosts. The pattern is itself an exact host, and each finite nonempty pattern has a largest independent set.",
+        "preparer": "site-publication-c13b0df8cc67d65b7f11df9f96cd4ae8c4667be9",
+        "reviewer": "site-review-vykyNERCf9MhiISVkxRDatIALUhIv77KTcyAv3FLXLw",
+        "source_sha256": "1865aaef5146e100ddfbc90afa43c902c10232ec0221cd9139aba805100fed18",
+        "target_digest": "b6d3a9e1654cf0dbe99b78effc629cdccee73d5ab166b5b6ab3e5efa20a55e03"
+      },
       "source": {
         "authors": [
           "Yair Caro",
@@ -36,7 +60,7 @@
         "revision": "c13b0df8cc67d65b7f11df9f96cd4ae8c4667be9",
         "sha256": "1865aaef5146e100ddfbc90afa43c902c10232ec0221cd9139aba805100fed18"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b6d3a9e1654cf0dbe99b78effc629cdccee73d5ab166b5b6ab3e5efa20a55e03"
     }
   }
