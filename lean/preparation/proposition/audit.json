@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty graph is outside the domain. The one-vertex and two-vertex trees are included.",
+      "clause": "tree-domain",
+      "conclusion": "The domain restrictions govern both inequalities for the same tree.",
+      "definitions": "The order is the cardinality of the finite ordinal type. The graph predicate for being a tree gives connectedness and acyclicity.",
+      "dependencies": "The formulation uses Mathlib natural orders, finite ordinal types, simple graphs and the tree predicate.",
+      "hypotheses": "The size comparison ensures nonemptiness and the tree predicate ensures the structural conditions. The paper puts no larger minimum order on this question.",
+      "nonvacuity": "Positive-order paths give qualifying patterns. Every finite nonempty tree relabels to the corresponding finite ordinal type.",
+      "quantifiers": "The outer quantifier ranges over every natural order and every simple graph on that finite vertex type.",
+      "scope_and_credit": "Caro, Tuza and Zarb use the universal tree quantifier in the first numbered question in Section Seven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal indices cause no extra restriction because simple graphs forbid loops. The maximum for a nonempty graph is at least one.",
+      "clause": "independence-number",
+      "conclusion": "The two bounds use the size fixed by these hypotheses, which is the independence number in the source.",
+      "definitions": "An embedding enumerates distinct vertices and the adjacency condition forbids edges between every pair in its image.",
+      "dependencies": "The two properties use finite vertex embeddings, loopless graph adjacency and the natural-number order.",
+      "hypotheses": "The same pattern tree is used for both attainment and maximal size. Together the hypotheses determine its independence number.",
+      "nonvacuity": "There is always an independent singleton and all independent sets have size at most the graph order, so the required maximum exists.",
+      "quantifiers": "For every candidate size, the hypotheses require an independent set of that size and compare it with every attained independent-set size.",
+      "scope_and_credit": "The graph parameter is used in the first question and in Theorem Five dot One of the same paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Hosts below the pattern order fail the explicit size condition. At equal order each embedding covers the full host.",
+      "clause": "host-order-and-induced-subgraphs",
+      "conclusion": "Each selected graph must satisfy the isomorphism or ordinary incomparability condition for the given pattern.",
+      "definitions": "The image has exactly the required size. Pulling back adjacency along the embedding gives its induced graph after relabeling.",
+      "dependencies": "The selection uses the embedding and graph comap definitions. Comap uses the adjacency of the images of the two vertices.",
+      "hypotheses": "Both graphs are finite and simple. The host order must be at least the pattern order independently of the universal subset test.",
+      "nonvacuity": "Every subset of the required size has an enumeration, and changing its enumeration preserves the comparison.",
+      "quantifiers": "The qualification is checked for every embedding of the pattern-sized finite type into the host.",
+      "scope_and_credit": "Section One on printed page two defines exact hosts and quantifies over all induced subgraphs of the pattern order.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An isomorphic host of equal order qualifies. Every induced triple in the cited four-cycle qualifies by this branch.",
+      "clause": "isomorphism-branch",
+      "conclusion": "An induced copy satisfies the first branch of the disjunction. Its orientation is immaterial by inversion of graph isomorphisms.",
+      "definitions": "An existing graph isomorphism is a bijection that preserves and reflects adjacency.",
+      "dependencies": "The branch uses the Mathlib graph isomorphism type and takes its nonemptiness.",
+      "hypotheses": "The comparison is with the pulled-back graph on exactly the pattern order.",
+      "nonvacuity": "The pattern graph itself qualifies since every full-size enumeration gives a relabeling of it.",
+      "quantifiers": "Each induced subgraph may have its own isomorphism to the pattern.",
+      "scope_and_credit": "Section One supplies this alternative. Proposition Three dot Five gives the order-four witness using it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "On equal orders the containment maps are spanning. One containment direction suffices to make the incomparability branch fail.",
+      "clause": "ordinary-incomparability",
+      "conclusion": "The conjunction of the two negations holds precisely when neither graph contains an ordinary copy of the other.",
+      "definitions": "Ordinary containment uses an injective edge-preserving map and permits extra edges in its target.",
+      "dependencies": "Mathlib ordinary containment expresses graph copies and does not require nonadjacency preservation.",
+      "hypotheses": "Both compared graphs have the pattern order. The selection from the host is induced and the two containment comparisons are ordinary.",
+      "nonvacuity": "The disjunction still admits a copy through the isomorphism branch, including induced subgraphs of the pattern itself.",
+      "quantifiers": "For each selected induced graph the second branch tests both directions separately.",
+      "scope_and_credit": "Section One specifies ordinary containment and both directions of incomparability on printed page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For trees of order one or two the independence number is one. The threshold is zero and the tree itself gives a witness.",
+      "clause": "lower-bound",
+      "conclusion": "The host order must be at least the product of one less than the independence number and one less than the tree order.",
+      "definitions": "The extremal order is the greatest exact host order in the bounded case. In the unbounded case each finite threshold can be reached or exceeded.",
+      "dependencies": "The comparison uses natural-number arithmetic and the exact-host predicate. Both subtractions of one agree with the printed differences.",
+      "hypotheses": "The witness is exact for the same tree whose order and independence number are in the threshold.",
+      "nonvacuity": "A nonempty bounded subset of natural host orders attains its maximum. If unbounded, a host exists above any finite threshold.",
+      "quantifiers": "For each qualifying tree and its fixed independence number, at least one host and host order must witness the bound.",
+      "scope_and_credit": "The first printed inequality is preserved. Theorem Five dot One, part three, proves it for trees of order at least three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unbounded host orders for the two smallest tree orders violate the finite threshold. The comparison also fails at tree orders three and four.",
+      "clause": "upper-bound",
+      "conclusion": "The order of each exact host must be at most the product of one less than the independence number and the tree order.",
+      "definitions": "An upper estimate on the extremal order is equivalent to the same estimate on every qualifying host order.",
+      "dependencies": "The upper clause uses only natural arithmetic and exactness. A counterexample to it refutes the conjunction.",
+      "hypotheses": "Every graph in the conclusion must be exact for the same tree used to compute the order and independence-number factors.",
+      "nonvacuity": "The host set contains the pattern. For the three-vertex path the four-cycle also belongs to the host set and exceeds the proposed threshold of three.",
+      "quantifiers": "For every host order and every simple graph of that order, exactness implies the numerical restriction.",
+      "scope_and_credit": "Caro, Tuza and Zarb pose the bound in Section Seven. Their Proposition Three dot Five and small-graph values supply counterexamples.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8ac830b3e5f44e189a748819d77250f653194e28f39cf80d850a9450982d9d69",
+  "repository": "lean4human/L4H-20261211-080939-AD9D-IndependenceNumberBoundsForExactHostsOfTrees",
+  "reviewer_operation": "site-review-vykyNERCf9MhiISVkxRDatIALUhIv77KTcyAv3FLXLw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "This audit covers the complete displayed two-sided claim in the first numbered item, including the scope over every finite nonempty tree. The target gives the full exact-host test of Section One and fixes the independence number by attainment and largest size. The existential lower comparison and universal upper comparison agree with the two inequalities for all patterns, including those with unbounded host orders. The independent exact-value alternative is present in the manuscript for context and has its own scope. Proposition Three dot Five supplies the same-paper refutation of the two-sided statement through the order-four witness for the three-vertex path.",
+  "source_digest": "1865aaef5146e100ddfbc90afa43c902c10232ec0221cd9139aba805100fed18",
+  "target_id": "proposition"
+}

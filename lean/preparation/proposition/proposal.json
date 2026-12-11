@@ -1,0 +1,113 @@
+{
+  "clauses": [
+    {
+      "excerpt": "All graphs are finite and simple. A tree is a nonempty connected acyclic graph. Write $k=|V(T)|$.",
+      "id": "tree-domain",
+      "lean_fragment": "¬ SimpleGraph.IsContained (G.comap e) T)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The independence number is the largest size of a vertex set containing no adjacent pair.",
+      "id": "independence-number",
+      "lean_fragment": "let independentSize (k : ℕ) (T : SimpleGraph (Fin k)) (a : ℕ) : Prop :=\n    ∃ e : Fin a ↪ Fin k, ∀ i j : Fin a, ¬ T.Adj (e i) (e j)\n  let exactHost (k m : ℕ) (T : SimpleGraph (Fin k)) (G : SimpleGraph (Fin m)) : Prop :=\n    k ≤ m ∧ ∀ e : Fin k ↪ Fin m,\n      Nonempty (SimpleGraph.Iso T (G.comap e)) ∨\n        (¬ SimpleGraph.IsContained T (G.comap e) ∧\n          ¬ SimpleGraph.IsContained (G.comap e) T)\n  ∀ (k : ℕ) (T : SimpleGraph (Fin k)), 1 ≤ k → T.IsTree →\n    ∀ a : ℕ, independentSize k T a →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A graph $G$ is $T$-exact if $|V(G)|\\ge k$ and every set of $k$ vertices of $G$ induces a graph isomorphic to $T$ or incomparable with $T$ under ordinary subgraph containment.",
+      "id": "host-order-and-induced-subgraphs",
+      "lean_fragment": "let exactHost (k m : ℕ) (T : SimpleGraph (Fin k)) (G : SimpleGraph (Fin m)) : Prop :=\n    k ≤ m ∧ ∀ e : Fin k ↪ Fin m,\n      Nonempty (SimpleGraph.Iso T (G.comap e)) ∨\n        (¬ SimpleGraph.IsContained T (G.comap e) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A graph $G$ is $T$-exact if $|V(G)|\\ge k$ and every set of $k$ vertices of $G$ induces a graph isomorphic to $T$ or incomparable with $T$ under ordinary subgraph containment.",
+      "id": "isomorphism-branch",
+      "lean_fragment": "k ≤ m ∧ ∀ e : Fin k ↪ Fin m,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A graph contains another graph if it has a subgraph isomorphic to it. Incomparability means that neither graph contains the other.",
+      "id": "ordinary-incomparability",
+      "lean_fragment": "Nonempty (SimpleGraph.Iso T (G.comap e)) ∨\n        (¬ SimpleGraph.IsContained T (G.comap e) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n(\\alpha(T)-1)(|V(T)|-1) \\le f(T) \\le (\\alpha(T)-1)|V(T)|.\n$$",
+      "id": "lower-bound",
+      "lean_fragment": "(∀ b : ℕ, independentSize k T b → b ≤ a) →\n      (∃ (m : ℕ) (G : SimpleGraph (Fin m)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n(\\alpha(T)-1)(|V(T)|-1) \\le f(T) \\le (\\alpha(T)-1)|V(T)|.\n$$",
+      "id": "upper-bound",
+      "lean_fragment": "exactHost k m T G ∧ (a - 1) * (k - 1) ≤ m) ∧\n      (∀ (m : ℕ) (G : SimpleGraph (Fin m)),",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-c13b0df8cc67d65b7f11df9f96cd4ae8c4667be9",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target records the printed two-sided estimate for every finite nonempty tree. A sufficiently large exact host expresses the lower bound, and an order restriction on every exact host expresses the upper bound. The general exact-value alternative is described in the statement.",
+      "credit": "Yair Caro, Zsolt Tuza and Christina Zarb posed the estimate. Their Proposition Three dot Five identifies the four-cycle as an exact host of the three-vertex path, whose proposed upper bound is three. Their small-graph table gives the value needed for the four-vertex path counterexample. The same authors prove the lower bound for trees of order at least three.",
+      "motivation": "The paper asks how large a finite graph can be if each induced subgraph of the same order as a prescribed tree must be isomorphic to that tree or incomparable with it. The proposed estimate uses the order and the size of a largest independent set.",
+      "statement": "The first numbered problem proposes that every finite tree $T$ satisfies\n$$\n(\\alpha(T)-1)(|V(T)|-1) \\le f(T) \\le (\\alpha(T)-1)|V(T)|.\n$$\nHere $\\alpha(T)$ is the independence number of $T$. The same item also asks for the exact value of $f(T)$ for every tree. The Lean target states the displayed two-sided claim.\n\nThe proposing paper itself supplies a complete refutation of the printed universal bound. Fact Two dot One, item seven, gives $f(P_3)=4$, where $P_3$ is the three-vertex path and $\\alpha(P_3)=2$, so the proposed upper bound is $3$. Likewise, the paper gives $f(P_4)=5$, while the proposed upper bound for the four-vertex path is $4$. The proof of Proposition Three dot Five explicitly identifies the four-cycle as an exact host of the three-vertex path, using the case of order three. These counterexamples also disprove the bound if it is restricted to trees on at least three vertices, or even at least four vertices. Theorem Five dot One, part three, proves the lower bound for trees on at least three vertices. The general determination of the exact extremal value for every tree is the separate alternative question in the same item.",
+      "title": "Independence Number Bounds for Exact Hosts of Trees"
+    },
+    "zh": {
+      "contribution": "Lean 目标陈述原文对每棵有限非空树提出的双边界。下界要求存在精确宿主达到所需阶数，上界约束每个精确宿主的阶。题面同时说明第一问中的逐树精确求值要求。",
+      "credit": "Yair Caro、Zsolt Tuza 与 Christina Zarb 提出双边界，并在命题三点五的证明中指出四环是三点路径的精确宿主。该宿主有四个顶点，超过所提上界三。作者的小图表还给出四点路径反例所需的极值，定理五点一第三项则给出至少三个顶点的树的下界。",
+      "motivation": "论文研究有限图作为指定树的精确宿主时能有多大。每个与树同阶的诱导子图必须与树同构，或在普通子图包含关系下与树不可比较。所提双边估计只使用树的阶与最大独立集的大小。",
+      "statement": "原论文第一道编号问题提出，对每棵有限树 $T$ 都有\n$$\n(\\alpha(T)-1)(|V(T)|-1) \\le f(T) \\le (\\alpha(T)-1)|V(T)|.\n$$\n其中 $\\alpha(T)$ 是树 $T$ 的独立数。作者在同一条目中还问能否求出每棵树的 $f(T)$ 精确值。Lean 目标陈述上面完整的双边界。\n\n按原文量词，论文自身已提供足以否定完整双边命题的反例。事实二点一第七项给出三点路径 $P_3$ 的 $f(P_3)=4$，而 $\\alpha(P_3)=2$，所以所提上界为 $3$。四点路径 $P_4$ 同样给出反例：论文给出 $f(P_4)=5$，所提上界为 $4$。命题三点五及其证明明确涵盖三顶点情形，并给出四环作为三点路径的精确宿主。即使将范围限定为至少三个顶点的树，或进一步限定为至少四个顶点的树，原上界仍不成立。论文定理五点一第三项已证明至少有三个顶点的树满足下界。求每棵树的极值这一一般定值问句是同一条目中的另一项要求。",
+      "title": "树的精确宿主阶数与独立数界"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-080939-AD9D-IndependenceNumberBoundsForExactHostsOfTrees",
+  "review_scope": {
+    "boundary_cases": "The one- and two-vertex trees are included. Their host orders are unbounded, so the finite upper estimate fails. Positive tree order and independence number ensure the two subtractions agree with ordinary integer subtraction. Orders three and four also supply counterexamples.",
+    "correspondence": {
+      "conclusion": "The lower threshold is one less than the independence number multiplied by one less than the tree order. The upper threshold uses the tree order in the second factor. Both comparisons are non-strict and joined by conjunction.",
+      "correspondence": "Finite ordinal types label the pattern and hosts. Vertex embeddings enumerate independent sets or induce graphs on vertex subsets. The lower estimate requires an exact host at or above the threshold. The upper estimate bounds the order of every exact host.",
+      "definitions": "Trees are finite, nonempty, connected and acyclic. The independence number is the size of a largest independent set. Exact hosts have at least the pattern order and are tested by all induced subgraphs of precisely that order using isomorphism or ordinary containment in neither direction.",
+      "hypotheses": "The pattern ranges over every finite nonempty simple tree. The independence parameter must have an independent-set witness and bound every independent-set size in the same tree. The printed scope includes the one- and two-vertex trees.",
+      "reviewer": "site-review-vykyNERCf9MhiISVkxRDatIALUhIv77KTcyAv3FLXLw",
+      "scope": "The target covers the two-sided alternative of the first item. The same item asks for general exact values. The second item proposes a different Ramsey upper bound and has an independent entry.",
+      "source_statement": "Section Seven, first numbered item, printed page twenty-four of the second arXiv version asks for the exact value for every tree or at least the displayed two-sided estimate. The frozen statement is the full estimate."
+    },
+    "dependencies": "The target uses Mathlib for finite embeddings, simple graphs, adjacency, trees, induced pullback, isomorphism and ordinary containment. The target assumes no bound or theorem about exact hosts.",
+    "domains": "Natural numbers represent graph orders and independent-set sizes. Simple graphs on finite ordinal types cover all finite simple graphs up to relabeling.",
+    "nonvacuity": "The explicit host-order requirement prevents vacuous exactness for undersized hosts. The pattern is itself an exact host, and each finite nonempty pattern has a largest independent set.",
+    "preparer": "site-publication-c13b0df8cc67d65b7f11df9f96cd4ae8c4667be9",
+    "reviewer": "site-review-vykyNERCf9MhiISVkxRDatIALUhIv77KTcyAv3FLXLw",
+    "source_sha256": "1865aaef5146e100ddfbc90afa43c902c10232ec0221cd9139aba805100fed18",
+    "target_digest": "b6d3a9e1654cf0dbe99b78effc629cdccee73d5ab166b5b6ab3e5efa20a55e03"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Yair Caro",
+      "Zsolt Tuza",
+      "Christina Zarb"
+    ],
+    "locator": "Section Seven, first numbered problem, page twenty-four, and Section Three, Proposition Three dot Five and its proof, page seven",
+    "path": "README.md",
+    "prior_credit": "Caro, Tuza and Zarb posed the universal two-sided bound in their first numbered problem. Proposition Three dot Five proves the exact value four for the three-vertex path and identifies the four-cycle as an exact host. This gives a complete counterexample to the proposed universal upper bound, which would give three for that tree. Fact Two dot One, item seven, also gives the exact value five for the four-vertex path, whose proposed upper bound is four. Theorem Five dot One, part three, proves the lower bound for trees on at least three vertices. The paper supplies the refutation of the frozen two-sided claim through these results. The general exact-value question is a separate scope.",
+    "revision": "c13b0df8cc67d65b7f11df9f96cd4ae8c4667be9",
+    "sha256": "1865aaef5146e100ddfbc90afa43c902c10232ec0221cd9139aba805100fed18"
+  },
+  "source_digest": "1865aaef5146e100ddfbc90afa43c902c10232ec0221cd9139aba805100fed18",
+  "sources": {
+    "README.md": {
+      "sha256": "1865aaef5146e100ddfbc90afa43c902c10232ec0221cd9139aba805100fed18"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let independentSize (k : ℕ) (T : SimpleGraph (Fin k)) (a : ℕ) : Prop :=\n    ∃ e : Fin a ↪ Fin k, ∀ i j : Fin a, ¬ T.Adj (e i) (e j)\n  let exactHost (k m : ℕ) (T : SimpleGraph (Fin k)) (G : SimpleGraph (Fin m)) : Prop :=\n    k ≤ m ∧ ∀ e : Fin k ↪ Fin m,\n      Nonempty (SimpleGraph.Iso T (G.comap e)) ∨\n        (¬ SimpleGraph.IsContained T (G.comap e) ∧\n          ¬ SimpleGraph.IsContained (G.comap e) T)\n  ∀ (k : ℕ) (T : SimpleGraph (Fin k)), 1 ≤ k → T.IsTree →\n    ∀ a : ℕ, independentSize k T a →\n      (∀ b : ℕ, independentSize k T b → b ≤ a) →\n      (∃ (m : ℕ) (G : SimpleGraph (Fin m)),\n        exactHost k m T G ∧ (a - 1) * (k - 1) ≤ m) ∧\n      (∀ (m : ℕ) (G : SimpleGraph (Fin m)),\n        exactHost k m T G → m ≤ (a - 1) * k)\n",
+    "state": "preparing",
+    "target_digest": "b6d3a9e1654cf0dbe99b78effc629cdccee73d5ab166b5b6ab3e5efa20a55e03"
+  },
+  "target_id": "proposition"
+}
